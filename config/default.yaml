@@ -1,0 +1,45 @@
+# Third-Party Runtime Integration Configuration
+# =============================================
+# This file configures the cloud sandbox provider and its settings.
+
+# Which provider to use: "daytona", "e2b", "modal", or "runloop"
+provider: "daytona"
+
+# Sandbox configuration
+sandbox:
+  # Container image to use for the sandbox
+  container_image: "ghcr.io/all-hands-ai/runtime:latest"
+  # Workspace directory inside the sandbox
+  workspace_dir: "/workspace"
+  # Command timeout in seconds
+  timeout: 120
+  # Port for the action execution server (used by Daytona, Modal, Runloop)
+  action_server_port: 4444
+  # Port for VSCode server
+  vscode_port: 4445
+
+# Provider-specific configuration
+# Credentials are read from environment variables; these are non-secret settings.
+daytona:
+  api_url: "https://app.daytona.io/api"
+  target: "eu"
+  auto_stop_interval: 60       # minutes, 0 to disable
+  delete_on_close: false
+
+e2b:
+  # E2B uses its own SDK configuration; no extra settings needed.
+  domain: null                  # Custom E2B domain, if any
+
+modal:
+  app_name: "openhands"
+  sandbox_timeout: 3600         # seconds (1 hour)
+  wait_after_create: 20         # seconds to wait after sandbox creation
+
+runloop:
+  prebuilt_env: "openhands"
+  resource_size: "LARGE"
+
+# Logging
+logging:
+  level: "INFO"                 # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
